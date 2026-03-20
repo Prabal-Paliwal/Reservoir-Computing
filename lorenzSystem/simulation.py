@@ -1,0 +1,22 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+state = [[1, 1, 1]]
+
+
+def NextState(state, sigma=10, rho=28, beta=8 / 3, dt=0.01):
+    x, y, z = state[-1]
+    dx = sigma * (y - x)
+    dy = x * (rho - z) - y
+    dz = x * y - beta * z
+    next_x = x + dx * dt
+    next_y = y + dy * dt
+    next_z = z + dz * dt
+    return [next_x, next_y, next_z]
+
+
+for i in range(5000):
+    state.append(NextState(state))
+
+plt.plot([s[0] for s in state], [s[2] for s in state])
+plt.show()

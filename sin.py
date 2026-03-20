@@ -2,14 +2,14 @@ import numpy as np
 from sklearn.linear_model import LinearRegression
 import matplotlib.pyplot as plt
 
-
 model = LinearRegression()
 inputDim = 1
-reservoirSize = 5
+reservoirSize = 15
 outputDim = 1
 trainX = []
 trainR = []
 weightIN = np.random.random((inputDim, reservoirSize)) * 2 - 1
+
 
 for i in range(1000):
     input = np.random.random((1, 1)) * 10
