@@ -1,7 +1,4 @@
-import numpy as np
 import matplotlib.pyplot as plt
-
-state = [[1, 1, 1]]
 
 
 def NextState(state, sigma=10, rho=28, beta=8 / 3, dt=0.01):
@@ -15,8 +12,17 @@ def NextState(state, sigma=10, rho=28, beta=8 / 3, dt=0.01):
     return [next_x, next_y, next_z]
 
 
-for i in range(5000):
-    state.append(NextState(state))
+def generate(steps=5000):
+    state = [[1, 1, 1]]
+    for i in range(steps):
+        state.append(NextState(state))
+    return state
 
-plt.plot([s[0] for s in state], [s[2] for s in state])
-plt.show()
+
+state = generate()
+
+fig = plt.figure()
+ax = fig.add_subplot(111, projection="3d")
+
+ax.plot([s[0] for s in state], [s[1] for s in state], [s[2] for s in state])
+# plt.show()
