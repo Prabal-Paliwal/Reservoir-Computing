@@ -23,6 +23,6 @@ state = generate()
 
 fig = plt.figure()
 ax = fig.add_subplot(111, projection="3d")
-
+plt.title("Lorenz Attractor")
 ax.plot([s[0] for s in state], [s[1] for s in state], [s[2] for s in state])
 # plt.show()
